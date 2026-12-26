@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo";
+
+@theme {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --color-fondo: #edf0f3;
+  --color-papel: #ffffff;
+  --color-tinta: #15233b;
+  --color-tenue: #5a6779;
+  --color-linea: #d9dfe6;
+  --color-compra: #1c5fc4;
+  --color-compra-s: #e6eefb;
+  --color-pago: #17794a;
+  --color-pago-s: #e2f3ea;
+  --color-deuda: #bf3021;
+  --color-deuda-s: #fbe9e6;
+  --color-gasto: #6f3cb4;
+  --color-gasto-s: #f0e8fa;
+  --color-aviso: #8a5a00;
+  --color-aviso-s: #fdf1d6;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-compra) 55%, transparent); outline-offset: 2px; }
+
+@utility campo {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  font-size: 16px; /* menos de 16 px hace zoom en iPhone */
+  background: var(--color-papel);
+  border: 1px solid #b9c3cf;
+  border-radius: 8px;
+  appearance: none;
+  &::placeholder { color: #8591a1; }
+}
+select.campo {
+  padding-right: 40px;
+  background: var(--color-papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235a6779' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center;
+}
+textarea.campo { padding-block: 12px; min-height: 80px; }
+input[type="date"].campo, input[type="month"].campo { text-align: left; display: block; line-height: 46px; }
+input::-webkit-date-and-time-value { text-align: left; }
+.campo.pendiente { border-color: var(--color-aviso); background: var(--color-aviso-s); }
+
+dialog { margin: auto auto 0; width: 100%; max-width: 32rem; border-radius: 18px 18px 0 0; }
+dialog::backdrop { background: rgb(21 35 59 / 0.5); }
+@media (min-width: 640px) { dialog { margin: auto; border-radius: 14px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
